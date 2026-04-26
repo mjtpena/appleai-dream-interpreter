@@ -66,6 +66,19 @@ targets:
     dependencies:
       - target: DreamLensAI
 
+  DreamLensAIUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: DreamLensAI/UITests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.appleai.dreamlens.uitests
+        TEST_TARGET_NAME: DreamLensAI
+    dependencies:
+      - target: DreamLensAI
+
 schemes:
   DreamLensAI:
     build:
@@ -78,5 +91,6 @@ schemes:
       config: Debug
       targets:
         - DreamLensAITests
+        - DreamLensAIUITests
     archive:
       config: Release

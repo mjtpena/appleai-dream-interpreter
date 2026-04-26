@@ -64,6 +64,17 @@
                ReferencedContainer = "container:DreamLensAI.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "182BD04E76D61824DE4F6DBF"
+               BuildableName = "DreamLensAIUITests.xctest"
+               BlueprintName = "DreamLensAIUITests"
+               ReferencedContainer = "container:DreamLensAI.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>
