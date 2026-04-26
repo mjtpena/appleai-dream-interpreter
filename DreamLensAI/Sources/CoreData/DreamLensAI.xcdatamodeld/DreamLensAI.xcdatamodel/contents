@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="23305" systemVersion="24E5025f" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="DreamEntry" representedClassName="DreamEntry" syncable="YES" codeGenerationType="class">
+        <attribute name="content" optional="YES" attributeType="String"/>
+        <attribute name="date" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="emotionTag" optional="YES" attributeType="String"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="isLucid" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="title" optional="YES" attributeType="String"/>
+        <relationship name="interpretation" optional="YES" maxCount="1" deletionRule="Cascade" destinationEntity="DreamInterpretation" inverseName="dreamEntry" inverseEntity="DreamInterpretation"/>
+    </entity>
+    <entity name="DreamInterpretation" representedClassName="DreamInterpretation" syncable="YES" codeGenerationType="class">
+        <attribute name="emotionalTheme" optional="YES" attributeType="String"/>
+        <attribute name="fullText" optional="YES" attributeType="String"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="personalMessage" optional="YES" attributeType="String"/>
+        <attribute name="symbolsJSON" optional="YES" attributeType="String"/>
+        <relationship name="dreamEntry" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="DreamEntry" inverseName="interpretation" inverseEntity="DreamEntry"/>
+    </entity>
+    <entity name="SleepMoodEntry" representedClassName="SleepMoodEntry" syncable="YES" codeGenerationType="class">
+        <attribute name="date" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="note" optional="YES" attributeType="String"/>
+        <attribute name="rating" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+    </entity>
+    <elements>
+        <element name="DreamEntry" positionX="-63" positionY="-18" width="128" height="148"/>
+        <element name="DreamInterpretation" positionX="143" positionY="-18" width="128" height="118"/>
+        <element name="SleepMoodEntry" positionX="-63" positionY="180" width="128" height="88"/>
+    </elements>
+</model>

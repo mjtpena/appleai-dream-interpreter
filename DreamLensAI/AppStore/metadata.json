@@ -1,0 +1,20 @@
+{
+  "app_name": "DreamLens AI — Dream Interpreter",
+  "subtitle": "Decode Your Subconscious Mind",
+  "bundle_id": "com.appleai.dreamlens",
+  "sku": "dreamlens-ai-001",
+  "primary_category": "HEALTH_AND_FITNESS",
+  "secondary_category": "LIFESTYLE",
+  "price_tier": 0,
+  "keywords": "dream interpreter,dream meaning,dream analysis,dream journal,lucid dream,nightmare meaning,dream symbols,sleep journal,dream dictionary,subconscious",
+  "description": "What are your dreams trying to tell you?\n\nDreamLens AI gives you personalized, thoughtful interpretations of every dream — not generic definitions, but real insight based on your symbols, emotions, and patterns.",
+  "support_url": "https://appleai.app/support",
+  "marketing_url": "https://appleai.app/dreamlens",
+  "privacy_url": "https://appleai.app/privacy",
+  "age_rating": "4+",
+  "in_app_purchases": [
+    {"product_id": "com.appleai.dreamlens.monthly", "type": "auto_renewable", "price": 6.99, "reference_name": "DreamLens Pro Monthly"},
+    {"product_id": "com.appleai.dreamlens.annual", "type": "auto_renewable", "price": 39.99, "reference_name": "DreamLens Pro Annual"},
+    {"product_id": "com.appleai.dreamlens.lifetime", "type": "non_consumable", "price": 89.99, "reference_name": "DreamLens Pro Lifetime"}
+  ]
+}
