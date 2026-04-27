@@ -3,6 +3,7 @@ import Foundation
 class DreamSymbolService {
     static let shared = DreamSymbolService()
     private(set) var symbols: [DreamSymbol] = []
+    private var symbolsByName: [String: DreamSymbol] = [:]
 
     private init() {
         loadSymbols()
@@ -14,6 +15,12 @@ class DreamSymbolService {
               let decoded = try? JSONDecoder().decode([DreamSymbol].self, from: data)
         else { return }
         symbols = decoded
+        symbolsByName = Dictionary(uniqueKeysWithValues: decoded.map { ($0.name.lowercased(), $0) })
+    }
+
+    /// O(1) lookup by exact name
+    func symbol(named name: String) -> DreamSymbol? {
+        symbolsByName[name.lowercased()]
     }
 
     func symbols(for category: DreamSymbol.SymbolCategory) -> [DreamSymbol] {

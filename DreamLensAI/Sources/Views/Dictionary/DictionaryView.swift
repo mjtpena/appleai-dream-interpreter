@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct DictionaryView: View {
     @State private var searchText = ""
@@ -34,12 +35,20 @@ struct DictionaryView: View {
                             HStack {
                                 Image(systemName: symbol.sfSymbolName).foregroundStyle(.yellow).frame(width: 32)
                                 VStack(alignment: .leading) {
-                                    Text(symbol.name.capitalized).font(.headline).foregroundStyle(.white)
-                                    Text(symbol.shortMeaning).font(.caption).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
+                                    Text(symbol.name.capitalized)
+                                        .font(.system(.headline, design: .rounded))
+                                        .foregroundStyle(.white)
+                                    Text(symbol.shortMeaning)
+                                        .font(.system(.caption, design: .rounded))
+                                        .foregroundStyle(.white.opacity(0.6))
+                                        .lineLimit(1)
                                 }
                             }
                         }
                         .listRowBackground(Color(hex: "1A2B3C"))
+                        .simultaneousGesture(TapGesture().onEnded {
+                            UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+                        })
                     }
                     .scrollContentBackground(.hidden)
                 }
@@ -57,6 +66,7 @@ struct CategoryChip: View {
     var body: some View {
         Button(action: action) {
             Text("\(emoji) \(label)")
+                .font(.system(.subheadline, design: .rounded))
                 .padding(.horizontal, 14).padding(.vertical, 8)
                 .background(isSelected ? Color.yellow.opacity(0.2) : Color.white.opacity(0.08))
                 .cornerRadius(20)
@@ -68,19 +78,54 @@ struct CategoryChip: View {
 
 struct SymbolDetailView: View {
     let symbol: DreamSymbol
+    @State private var appeared = false
+
     var body: some View {
         ZStack {
             Color(hex: "0D1B2A").ignoresSafeArea()
             ScrollView {
                 VStack(spacing: 24) {
-                    Image(systemName: symbol.sfSymbolName).font(.system(size: 80)).foregroundStyle(.yellow).padding(.top, 24)
-                    Text(symbol.name.capitalized).font(.largeTitle.bold()).foregroundStyle(.white)
-                    Text(symbol.shortMeaning).font(.title3).foregroundStyle(.yellow).multilineTextAlignment(.center)
+                    ZStack {
+                        Circle()
+                            .fill(LinearGradient(
+                                colors: [Color.indigo.opacity(0.4), Color.purple.opacity(0.3)],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            ))
+                            .frame(width: 140, height: 140)
+                        Image(systemName: symbol.sfSymbolName)
+                            .font(.system(size: 60))
+                            .foregroundStyle(.yellow)
+                    }
+                    .padding(.top, 24)
+                    .scaleEffect(appeared ? 1 : 0.7)
+                    .opacity(appeared ? 1 : 0)
+
+                    Text(symbol.name.capitalized)
+                        .font(.system(.largeTitle, design: .rounded).bold())
+                        .foregroundStyle(.white)
+
+                    Text(symbol.shortMeaning)
+                        .font(.system(.title3, design: .rounded))
+                        .foregroundStyle(.yellow)
+                        .multilineTextAlignment(.center)
+
                     Divider().background(.white.opacity(0.2))
-                    Text(symbol.fullInterpretation).foregroundStyle(.white.opacity(0.9)).padding(.bottom, 8)
+
+                    Text(symbol.fullInterpretation)
+                        .font(.system(.body, design: .rounded))
+                        .foregroundStyle(.white.opacity(0.9))
+                        .lineSpacing(4)
+                        .padding(.bottom, 8)
+
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Jungian Perspective").font(.caption.bold()).foregroundStyle(.yellow)
-                        Text(symbol.jungianAngle).italic().foregroundStyle(.white.opacity(0.7))
+                        Text("Jungian Perspective")
+                            .font(.system(.caption, design: .rounded).bold())
+                            .foregroundStyle(.yellow)
+                        Text(symbol.jungianAngle)
+                            .italic()
+                            .font(.system(.body, design: .rounded))
+                            .foregroundStyle(.white.opacity(0.7))
                     }
                     .padding()
                     .background(Color.white.opacity(0.06))
@@ -93,5 +138,11 @@ struct SymbolDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbarColorScheme(.dark, for: .navigationBar)
         .preferredColorScheme(.dark)
+        .onAppear {
+            UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+            withAnimation(.spring(response: 0.5, dampingFraction: 0.7).delay(0.1)) {
+                appeared = true
+            }
+        }
     }
 }

@@ -1,5 +1,6 @@
 import Foundation
 import CoreData
+import UIKit
 
 @MainActor
 class DreamEntryViewModel: ObservableObject {
@@ -26,7 +27,7 @@ class DreamEntryViewModel: ObservableObject {
         error = nil
 
         let userName = UserDefaults.standard.string(forKey: "userName") ?? "Friend"
-        let apiKey = UserDefaults.standard.string(forKey: "openAIKey") ?? ""
+        let apiKey = KeychainService.shared.load(forKey: "openAIKey") ?? ""
 
         do {
             let result = try await apiService.interpretDream(
@@ -38,8 +39,10 @@ class DreamEntryViewModel: ObservableObject {
             )
             interpretation = result
             await saveDream(with: result)
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
         } catch {
             self.error = error.localizedDescription
+            UINotificationFeedbackGenerator().notificationOccurred(.error)
         }
     }
 
@@ -62,6 +65,10 @@ class DreamEntryViewModel: ObservableObject {
         }
         entry.interpretation = interp
 
-        try? context.save()
+        do {
+            try context.save()
+        } catch {
+            self.error = "Failed to save dream: \(error.localizedDescription)"
+        }
     }
 }

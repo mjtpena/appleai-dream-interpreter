@@ -27,11 +27,13 @@
 		66D037C155B6319F0B276950 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11836F1542C81250157338E3 /* SettingsView.swift */; };
 		66F63A4F54657D889F507B93 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22DB16DAA421191DB616F742 /* OnboardingView.swift */; };
 		6E8552D38663D6911F8D8520 /* PersistenceController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D9F41DD866B9DFFA9394FFD /* PersistenceController.swift */; };
+		79CB3D27016251FFF469948D /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDA625F942C65E5C7D11251F /* KeychainService.swift */; };
 		8460DBF4E6CA8D952C80BF76 /* DictionaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC80FA61F1296C216D6E7BCF /* DictionaryView.swift */; };
 		AFEE557AA22E9A15E58B6C51 /* DreamSymbolServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 184F75D28C70CC389FE517A8 /* DreamSymbolServiceTests.swift */; };
 		B8CA2348E5CC62020ADEC9ED /* DreamSymbolService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F06693A58CFDEDA590BD42F7 /* DreamSymbolService.swift */; };
 		C3294BEE075245DE370C0CFA /* SpeechService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81E7E3CAD7AB5623066A44C2 /* SpeechService.swift */; };
 		CD0ED5885395C6EC7A6BC0ED /* InterpretationResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 544C8E2AA9AE7A9350B37506 /* InterpretationResultView.swift */; };
+		D19568174F681040A974EE0D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7221B6C8CC970D1AB506D15E /* PrivacyInfo.xcprivacy */; };
 		D4E6B39A92683DCA90DE1AAE /* JournalViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE24E575F38BD17472480031 /* JournalViewModel.swift */; };
 		DCBF0D7ADE5D1487ABE6A350 /* DreamLensAIApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2F69E06C0009854F1281F0B /* DreamLensAIApp.swift */; };
 		E5F4D0C1BD13D8C02BE1D317 /* OnboardingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5C2E92F295790F3AE1FC170 /* OnboardingViewModel.swift */; };
@@ -74,6 +76,7 @@
 		55EA71E71D3D6DFE1F438D60 /* DreamSymbol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DreamSymbol.swift; sourceTree = "<group>"; };
 		59883BD748471B0E6698D3C3 /* StarfieldBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarfieldBackground.swift; sourceTree = "<group>"; };
 		64251719004F12016FFD399A /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		7221B6C8CC970D1AB506D15E /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		79315647C1BFE42890FF9CCA /* NewDreamView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewDreamView.swift; sourceTree = "<group>"; };
 		81016433AB7DBD69196292BB /* dream_symbols.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = dream_symbols.json; sourceTree = "<group>"; };
 		81E7E3CAD7AB5623066A44C2 /* SpeechService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechService.swift; sourceTree = "<group>"; };
@@ -84,6 +87,7 @@
 		B5C2E92F295790F3AE1FC170 /* OnboardingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewModel.swift; sourceTree = "<group>"; };
 		C19DF2EB3975FE0CD84669FC /* DreamLensAI.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = DreamLensAI.xcdatamodel; sourceTree = "<group>"; };
 		C3A82897DB54A0C98481FF0A /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		CDA625F942C65E5C7D11251F /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainService.swift; sourceTree = "<group>"; };
 		D2F69E06C0009854F1281F0B /* DreamLensAIApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DreamLensAIApp.swift; sourceTree = "<group>"; };
 		E44093AE5B62350115ED8A3D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		E8D4C76CB89E800805D6106C /* SubscriptionTier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionTier.swift; sourceTree = "<group>"; };
@@ -139,6 +143,7 @@
 				829466E35B05F4B7F1B354C1 /* ContentView.swift */,
 				D2F69E06C0009854F1281F0B /* DreamLensAIApp.swift */,
 				302F88968DDF2A051E7328C0 /* Info.plist */,
+				7221B6C8CC970D1AB506D15E /* PrivacyInfo.xcprivacy */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -294,6 +299,7 @@
 			children = (
 				9396B20A36C1D0AFEB196EF2 /* AIInterpreterService.swift */,
 				F06693A58CFDEDA590BD42F7 /* DreamSymbolService.swift */,
+				CDA625F942C65E5C7D11251F /* KeychainService.swift */,
 				64251719004F12016FFD399A /* NotificationService.swift */,
 				81E7E3CAD7AB5623066A44C2 /* SpeechService.swift */,
 				FDA749199E8BDA4C58CB7408 /* SubscriptionService.swift */,
@@ -389,7 +395,8 @@
 						TestTargetID = 73F34B98323E076DB37734AF;
 					};
 					73F34B98323E076DB37734AF = {
-						DevelopmentTeam = "";
+						DevelopmentTeam = 6564A59YJ2;
+						ProvisioningStyle = Automatic;
 					};
 				};
 			};
@@ -423,6 +430,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				ED62158CAE438CE396F45E4B /* Assets.xcassets in Resources */,
+				D19568174F681040A974EE0D /* PrivacyInfo.xcprivacy in Resources */,
 				4CAB40E7A02C38817A9C26A1 /* dream_symbols.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -447,6 +455,7 @@
 				CD0ED5885395C6EC7A6BC0ED /* InterpretationResultView.swift in Sources */,
 				48E9F3180E78B28B4D280851 /* JournalView.swift in Sources */,
 				D4E6B39A92683DCA90DE1AAE /* JournalViewModel.swift in Sources */,
+				79CB3D27016251FFF469948D /* KeychainService.swift in Sources */,
 				2BA2CE36D28E54E7B9E50F51 /* MainTabView.swift in Sources */,
 				07A9313CAD9D864B395C6ED8 /* NewDreamView.swift in Sources */,
 				0C1F6F0D0143BB2DE8C19F10 /* NotificationService.swift in Sources */,
@@ -499,6 +508,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -516,6 +526,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -534,8 +545,9 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 6564A59YJ2;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = DreamLensAI/Sources/App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -543,7 +555,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.appleai.dreamlens;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.9;
@@ -555,6 +567,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -573,8 +586,9 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 6564A59YJ2;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = DreamLensAI/Sources/App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -582,7 +596,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.appleai.dreamlens;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.9;
@@ -657,6 +671,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

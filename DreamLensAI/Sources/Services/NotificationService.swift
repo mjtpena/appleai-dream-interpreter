@@ -11,7 +11,9 @@ class NotificationService {
     }
 
     func scheduleDailyReminder(at hour: Int, minute: Int) {
-        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+        let center = UNUserNotificationCenter.current()
+        center.removePendingNotificationRequests(withIdentifiers: ["daily_dream_reminder"])
+
         let content = UNMutableNotificationContent()
         content.title = "Good morning 🌙"
         content.body = "Log last night's dream before you forget it."
@@ -22,6 +24,23 @@ class NotificationService {
         components.minute = minute
         let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: true)
         let request = UNNotificationRequest(identifier: "daily_dream_reminder", content: content, trigger: trigger)
-        UNUserNotificationCenter.current().add(request)
+        center.add(request)
+    }
+
+    func scheduleBedtimeReminder() {
+        let center = UNUserNotificationCenter.current()
+        center.removePendingNotificationRequests(withIdentifiers: ["bedtime_reminder"])
+
+        let content = UNMutableNotificationContent()
+        content.title = "Sweet dreams 🌙"
+        content.body = "Had an interesting dream? Record it now before it fades."
+        content.sound = .default
+
+        var dc = DateComponents()
+        dc.hour = 22
+        dc.minute = 0
+        let trigger = UNCalendarNotificationTrigger(dateMatching: dc, repeats: true)
+        let request = UNNotificationRequest(identifier: "bedtime_reminder", content: content, trigger: trigger)
+        center.add(request)
     }
 }

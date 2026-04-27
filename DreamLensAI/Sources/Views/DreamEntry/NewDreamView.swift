@@ -30,6 +30,7 @@ struct NewDreamContent: View {
     @Binding var showPaywall: Bool
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject private var subscriptionService: SubscriptionService
+    @State private var showMicDeniedAlert = false
 
     var body: some View {
         NavigationStack {
@@ -38,17 +39,36 @@ struct NewDreamContent: View {
                 VStack(spacing: 0) {
                     ZStack(alignment: .topLeading) {
                         TextEditor(text: $vm.content)
-                            .font(.body)
+                            .font(.system(.body, design: .rounded))
                             .foregroundStyle(.white)
                             .scrollContentBackground(.hidden)
                             .background(Color.clear)
                             .padding()
                         if vm.content.isEmpty {
                             Text("Describe your dream in as much detail as you remember...")
+                                .font(.system(.body, design: .rounded))
                                 .foregroundStyle(.white.opacity(0.3))
                                 .padding(20)
                                 .allowsHitTesting(false)
                         }
+                    }
+
+                    // Live transcription preview
+                    if speechService.isRecording && !speechService.transcript.isEmpty {
+                        Text(speechService.transcript)
+                            .font(.system(.caption, design: .rounded))
+                            .foregroundStyle(.yellow.opacity(0.8))
+                            .padding(.horizontal)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+
+                    // Mic permission error
+                    if let micError = speechService.error {
+                        Text(micError)
+                            .font(.system(.caption, design: .rounded))
+                            .foregroundStyle(.red.opacity(0.9))
+                            .padding(.horizontal)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                     }
 
                     Divider().background(.white.opacity(0.2))
@@ -66,9 +86,14 @@ struct NewDreamContent: View {
                         Button(action: {
                             if speechService.isRecording {
                                 speechService.stopRecording()
-                                vm.content += speechService.transcript
+                                if !speechService.transcript.isEmpty {
+                                    vm.content += (vm.content.isEmpty ? "" : " ") + speechService.transcript
+                                }
                             } else {
                                 speechService.startRecording()
+                                if speechService.permissionDenied {
+                                    showMicDeniedAlert = true
+                                }
                             }
                         }) {
                             Image(systemName: speechService.isRecording ? "stop.circle.fill" : "mic.fill")
@@ -87,6 +112,14 @@ struct NewDreamContent: View {
                             .transition(.move(edge: .bottom).combined(with: .opacity))
                     }
 
+                    if let error = vm.error {
+                        Text(error)
+                            .font(.system(.caption, design: .rounded))
+                            .foregroundStyle(.red.opacity(0.9))
+                            .padding(.horizontal)
+                            .multilineTextAlignment(.center)
+                    }
+
                     Button(action: {
                         Task { await vm.interpretDream() }
                     }) {
@@ -94,6 +127,7 @@ struct NewDreamContent: View {
                             if vm.isInterpreting { ProgressView().tint(.black) }
                             else { Image(systemName: "sparkles") }
                             Text(vm.isInterpreting ? "Interpreting..." : "Interpret My Dream")
+                                .font(.system(.headline, design: .rounded))
                         }
                         .frame(maxWidth: .infinity)
                         .padding()
@@ -113,6 +147,19 @@ struct NewDreamContent: View {
                         .foregroundStyle(.white)
                 }
             }
+        }
+        .alert("Microphone Access Required", isPresented: $showMicDeniedAlert) {
+            Button("Open Settings") {
+                if let url = URL(string: UIApplication.openSettingsURLString) {
+                    UIApplication.shared.open(url)
+                }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Please enable microphone access in Settings to record your dream by voice.")
+        }
+        .onChange(of: speechService.permissionDenied) { _, denied in
+            if denied { showMicDeniedAlert = true }
         }
     }
 }

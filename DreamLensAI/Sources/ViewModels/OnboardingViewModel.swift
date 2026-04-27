@@ -15,5 +15,6 @@ class OnboardingViewModel: ObservableObject {
         UserDefaults.standard.set(true, forKey: "hasCompletedOnboarding")
         UserDefaults.standard.set(name, forKey: "userName")
         NotificationService.shared.scheduleDailyReminder(at: 8, minute: 0)
+        NotificationService.shared.scheduleBedtimeReminder()
     }
 }

@@ -26,6 +26,20 @@ struct OpenAIResponse: Codable {
     let choices: [Choice]
 }
 
+enum AIInterpreterError: LocalizedError {
+    case emptyResponse
+    case malformedResponse(String)
+    case missingAPIKey
+
+    var errorDescription: String? {
+        switch self {
+        case .emptyResponse: return "Luna received an empty response. Please try again."
+        case .malformedResponse(let detail): return "Unexpected response format: \(detail)"
+        case .missingAPIKey: return "OpenAI API key is not configured. Please add it in Settings."
+        }
+    }
+}
+
 class AIInterpreterService: ObservableObject {
     static let shared = AIInterpreterService()
     private let apiURL = URL(string: "https://api.openai.com/v1/chat/completions")!
@@ -37,6 +51,10 @@ class AIInterpreterService: ObservableObject {
         userName: String,
         apiKey: String
     ) async throws -> DreamInterpretationResult {
+        guard !apiKey.trimmingCharacters(in: .whitespaces).isEmpty else {
+            throw AIInterpreterError.missingAPIKey
+        }
+
         let system = """
         You are Luna, a warm and insightful dream guide blending Jungian psychology with intuitive wisdom.
         The dreamer's name is \(userName). Emotion felt: \(emotion.displayName). Lucid: \(isLucid).
@@ -71,11 +89,26 @@ class AIInterpreterService: ObservableObject {
 
         let (data, _) = try await URLSession.shared.data(for: urlRequest)
         let response = try JSONDecoder().decode(OpenAIResponse.self, from: data)
-        let content = response.choices.first?.message.content ?? "{}"
 
-        guard let jsonData = content.data(using: .utf8) else {
-            throw URLError(.cannotParseResponse)
+        guard let content = response.choices.first?.message.content, !content.isEmpty else {
+            throw AIInterpreterError.emptyResponse
         }
-        return try JSONDecoder().decode(DreamInterpretationResult.self, from: jsonData)
+
+        // Strip markdown code fences if present
+        let cleaned = content
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .replacingOccurrences(of: "```json", with: "")
+            .replacingOccurrences(of: "```", with: "")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+
+        guard let jsonData = cleaned.data(using: .utf8) else {
+            throw AIInterpreterError.malformedResponse("Could not encode response as UTF-8")
+        }
+
+        do {
+            return try JSONDecoder().decode(DreamInterpretationResult.self, from: jsonData)
+        } catch {
+            throw AIInterpreterError.malformedResponse(error.localizedDescription)
+        }
     }
 }

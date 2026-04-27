@@ -2,7 +2,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @AppStorage("userName") private var userName = ""
-    @AppStorage("openAIKey") private var openAIKey = ""
+    @State private var openAIKey = ""
     @EnvironmentObject private var subscriptionService: SubscriptionService
 
     var body: some View {
@@ -22,6 +22,9 @@ struct SettingsView: View {
                     Section("API Configuration") {
                         SecureField("OpenAI API Key", text: $openAIKey)
                             .foregroundStyle(.yellow)
+                            .onChange(of: openAIKey) { _, newValue in
+                                KeychainService.shared.save(newValue, forKey: "openAIKey")
+                            }
                         Text("Required for AI dream interpretations. Get yours at platform.openai.com")
                             .font(.caption).foregroundStyle(.white.opacity(0.5))
                     }
@@ -52,5 +55,8 @@ struct SettingsView: View {
             .toolbarColorScheme(.dark, for: .navigationBar)
         }
         .preferredColorScheme(.dark)
+        .onAppear {
+            openAIKey = KeychainService.shared.load(forKey: "openAIKey") ?? ""
+        }
     }
 }

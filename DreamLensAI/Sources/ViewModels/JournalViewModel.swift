@@ -1,6 +1,7 @@
 import Foundation
 import CoreData
 
+@MainActor
 class JournalViewModel: ObservableObject {
     @Published var searchText = ""
     @Published var selectedEmotion: DreamEmotion? = nil
