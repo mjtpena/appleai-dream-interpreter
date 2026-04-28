@@ -12,12 +12,14 @@ struct PersistenceController {
         if inMemory || isTesting {
             container.persistentStoreDescriptions.first?.url = URL(fileURLWithPath: "/dev/null")
         } else {
+            #if !targetEnvironment(simulator)
             if let storeDescription = container.persistentStoreDescriptions.first {
                 storeDescription.cloudKitContainerOptions = NSPersistentCloudKitContainerOptions(
                     containerIdentifier: "iCloud.com.appleai.dreamlens"
                 )
                 storeDescription.setOption(true as NSNumber, forKey: NSPersistentStoreRemoteChangeNotificationPostOptionKey)
             }
+            #endif
         }
         container.loadPersistentStores { _, error in
             if let error { print("Core Data store error (non-fatal): \(error)") }
