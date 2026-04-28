@@ -43,8 +43,8 @@ struct SettingsView: View {
                     .listRowBackground(Color(hex: "1A2B3C"))
 
                     Section("Legal") {
-                        Link("Privacy Policy", destination: URL(string: "https://example.com/privacy")!)
-                        Link("Terms of Service", destination: URL(string: "https://example.com/terms")!)
+                        Link("Privacy Policy", destination: URL(string: "https://datachainconsulting.com/privacy")!)
+                        Link("Terms of Service", destination: URL(string: "https://datachainconsulting.com/terms")!)
                     }
                     .listRowBackground(Color(hex: "1A2B3C"))
                 }
