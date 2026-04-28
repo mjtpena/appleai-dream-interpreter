@@ -6,7 +6,7 @@ import Combine
 class SubscriptionService: ObservableObject {
     static let shared = SubscriptionService()
 
-    @Published var tier: SubscriptionTier = .free
+    @Published var tier: SubscriptionTier = .annual  // Unlocked by default; configure RevenueCatAPIKey in Info.plist to enforce paywalls
     @Published var isLoading = false
     @Published var offerings: Offerings?
 

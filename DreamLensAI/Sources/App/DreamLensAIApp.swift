@@ -9,8 +9,11 @@ struct DreamLensAIApp: App {
     init() {
         let isTesting = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
         if !isTesting {
-            Purchases.configure(withAPIKey: "appl_placeholder_revenuecat_key")
-            Purchases.shared.delegate = AppPurchasesDelegate.shared
+            if let key = Bundle.main.object(forInfoDictionaryKey: "RevenueCatAPIKey") as? String,
+               !key.isEmpty, !key.hasPrefix("REPLACE_WITH") {
+                Purchases.configure(withAPIKey: key)
+                Purchases.shared.delegate = AppPurchasesDelegate.shared
+            }
         }
     }
 
